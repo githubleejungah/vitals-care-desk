@@ -1,6 +1,12 @@
 // 첫 화면 · 시연 안내 (AC-07 · 49 · 50). 한눈에 보기 + 시연 줄거리 + 화면 지도.
 import { esc } from './common.js';
 
+// 시연 전체 길이: 사건 9개 + 결과 화면 1개를 지나는 동안 사건마다 규칙 표 시간만큼 머문다.
+function playLength(ctx) {
+  const sec = Math.round(((ctx.scenario.steps.length + 1) * ctx.rules.ui.demoStepMs) / 1000);
+  return sec >= 60 && sec % 60 === 0 ? `${sec / 60}분` : sec >= 60 ? `${Math.floor(sec / 60)}분 ${sec % 60}초` : `${sec}초`;
+}
+
 export function render(root, ctx) {
   const steps = ctx.scenario.steps;
   root.innerHTML = `
@@ -12,7 +18,7 @@ export function render(root, ctx) {
         <p class="lead">입원 병동에서 이상 알람이 울리면 누가 · 언제까지 · 어떻게 대응했는지 남기고, 쓸데없는 알람(알람 피로)을 줄이는 화면 묶음입니다.
         판단은 간호사가 하고, 시스템은 <b>정리 · 넘김 · 기록</b>만 합니다.</p>
         <div class="hero-btns">
-          <button class="primary big" id="play">▶ 시연 재생 (30분 → 약 25초)</button>
+          <button class="primary big" id="play">▶ 시연 재생 (30분 → 약 ${playLength(ctx)} · 사건마다 ${ctx.rules.ui.demoStepMs / 1000}초)</button>
           <a class="btn-link" href="#station">간호사실부터 보기</a>
         </div>
       </div>

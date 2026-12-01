@@ -26,7 +26,8 @@
   "grouping": { "windowMin": 5 },
   "grades": ["긴급", "높음", "보통"],
   "simultaneousGrades": ["긴급"],
-  "business": { "daysPerMonth": 30 }
+  "business": { "daysPerMonth": 30, "compareUtilPlusPp": 10, "maxUtilPct": 100 },
+  "ui": { "demoStepMs": 6000 }
 }
 ```
 
@@ -39,6 +40,7 @@
 | 기기 알람 반복 | 7일 안 3번 | AC-22 · AS-4 |
 | 묶어 보기 | 5분 | AC-23 · AS-4 |
 | 월 기준 일수 | 30일 | AC-44 |
+| 시연 사건 하나에 머무는 시간 | 6초(2.5초에서 늘림) | AC-49(2초 이상) · 사용자 "화면 진행이 너무 빨라요"(2026-12-01) |
 
 ## 3. 권한 표 `roles.json` (A2 · A6)
 

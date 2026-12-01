@@ -8,5 +8,5 @@
   "grades": ["긴급", "높음", "보통"],
   "simultaneousGrades": ["긴급"],
   "business": { "daysPerMonth": 30, "compareUtilPlusPp": 10, "maxUtilPct": 100 },
-  "ui": { "demoStepMs": 2500 }
+  "ui": { "demoStepMs": 6000 }
 }
