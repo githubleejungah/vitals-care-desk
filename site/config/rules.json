@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "example": true,
+  "note": "모든 시간 값은 시연 예시다. 실제 값은 병원 정책에 따라 설정한다.",
+  "escalation": { "stage1ToStage2Min": 2, "stage2ToStage3Min": 3, "stage3ToMissedMin": 3 },
+  "device": { "monitoringGapMin": 10, "repeatWindowDays": 7, "repeatCount": 3 },
+  "grouping": { "windowMin": 5 },
+  "grades": ["긴급", "높음", "보통"],
+  "simultaneousGrades": ["긴급"],
+  "business": { "daysPerMonth": 30, "compareUtilPlusPp": 10, "maxUtilPct": 100 },
+  "ui": { "demoStepMs": 2500 }
+}

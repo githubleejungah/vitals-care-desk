@@ -1,0 +1,11 @@
+{
+  "name": "vitals-care-desk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen": "node tools/gen-data.mjs",
+    "check": "node tools/check-names.mjs",
+    "verify": "python -I tools/verify_metrics.py",
+    "test": "node --test tests/"
+  }
+}

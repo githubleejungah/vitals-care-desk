@@ -1,0 +1,20 @@
+// 흐름 5. 사업 계산 (docs/flows.md 5절) — 수가는 가정 입력
+title 사업 계산 — 사용률이 오르면 병원 수입은?
+direction down
+
+input [shape: parallelogram, label: "입력 · 설치 병상 · 사용률(가상 데이터) · 병상당 하루 수가(가정)", color: blue]
+fee [shape: diamond, label: "수가 칸이 비었나?"]
+askfee [shape: oval, label: "결과 대신 '병상당 하루 수가(가정)를 넣어 주세요' (끝)", color: gray]
+calc [label: "월 수가 수입 = 병상 × 사용률 × 수가 × 30일", icon: dollar-sign, color: blue]
+cmp [shape: diamond, label: "'+10%p 비교'를 눌렀나?"]
+cap [label: "사용률 + 10%p · 100%를 넘으면 100%로 막음", color: teal]
+out [shape: oval, label: "지금 · +10%p · 차이 (끝)", color: green]
+show [shape: oval, label: "지금 월 수입만 (끝)", color: green]
+
+input > fee
+fee > askfee: 예
+fee > calc: 아니오
+calc > cmp
+cmp > cap: 예
+cmp > show: 아니오
+cap > out

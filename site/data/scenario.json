@@ -1,0 +1,30 @@
+{
+  "version": "1",
+  "note": "시연 줄거리(요구 A10). 가상 7병동 밤 근무 30분. 시간 값은 규칙 표 시연 예시값을 따른다.",
+  "wardId": "H1-W7",
+  "startAt": "2026-11-30T21:00",
+  "endAt": "2026-11-30T21:30",
+  "nurseBeds": ["01", "12"],
+  "alarms": [
+    { "id": "S01", "bedId": "H1-W7-12", "t": "2026-11-30T21:03", "category": "patient", "kind": "spo2", "grade": "높음", "resolvedAt": null },
+    { "id": "S02", "bedId": "H1-W7-12", "t": "2026-11-30T21:06", "category": "patient", "kind": "spo2", "grade": "높음", "resolvedAt": null },
+    { "id": "S03", "bedId": "H1-W7-12", "t": "2026-11-30T21:07", "category": "patient", "kind": "spo2", "grade": "높음", "resolvedAt": null },
+    { "id": "S04", "bedId": "H1-W7-05", "t": "2026-11-30T21:12", "category": "device", "kind": "signal_lost", "grade": null, "resolvedAt": "2026-11-30T21:23" },
+    { "id": "S05", "bedId": "H1-W7-03", "t": "2026-11-30T21:25", "category": "patient", "kind": "heart_rate", "grade": "보통", "resolvedAt": null }
+  ],
+  "acks": [
+    { "alarmId": "S04", "t": "2026-11-30T21:23", "role": "nurse", "decision": "조치함" },
+    { "alarmId": "S05", "t": "2026-11-30T21:26", "role": "nurse", "decision": "조치 불필요" }
+  ],
+  "steps": [
+    { "n": 1, "t": "2026-11-30T21:03", "screen": "nurse", "text": "7-12 환자 A-12 산소포화도 기준 벗어남(가상) · 등급 '높음' → 1단계: 담당 간호사 휴대 화면" },
+    { "n": 2, "t": "2026-11-30T21:05", "screen": "station", "text": "2분 동안 확인 없음 → 2단계: 대체 담당 + 간호사실 큰 화면" },
+    { "n": 3, "t": "2026-11-30T21:07", "screen": "station", "text": "같은 병상 · 같은 알람이 2번 더 → 목록에는 1건 '×3'으로 묶음, 넘김은 첫 알람 기준 그대로" },
+    { "n": 4, "t": "2026-11-30T21:08", "screen": "station", "text": "3분 더 확인 없음 → 3단계: 책임 간호사" },
+    { "n": 5, "t": "2026-11-30T21:11", "screen": "head", "text": "그래도 확인 없음 → 더 부르지 않고 미확인 사건 #1 기록(교대 인계 · 수간호사 · 운영팀 숫자)" },
+    { "n": 6, "t": "2026-11-30T21:12", "screen": "nurse", "text": "7-05 패치 신호 끊김 → 기기 알람(다른 색) · 점검 요청 1번, 넘기지 않음" },
+    { "n": 7, "t": "2026-11-30T21:22", "screen": "station", "text": "감시 공백 10분 → 환자 알람과 같은 넘김 1단계로 올림" },
+    { "n": 8, "t": "2026-11-30T21:23", "screen": "nurse", "text": "간호사 확인 · 패치 다시 붙임 → '조치함'" },
+    { "n": 9, "t": "2026-11-30T21:26", "screen": "nurse", "text": "7-03 알람(21:25) → 1분 만에 확인 · '조치 불필요'" }
+  ]
+}

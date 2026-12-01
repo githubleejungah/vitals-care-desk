@@ -1,0 +1,15 @@
+// 흐름 3. 수간호사 '기준 검토 요청' (docs/flows.md 3절)
+title 기준 검토 요청 — 요청만, 값은 바꾸지 않음
+direction right
+
+start [shape: oval, label: "수간호사 · 기준 검토 요청", icon: clipboard, color: blue]
+pick [label: "병동 · 알람 종류 · 근거 지표 고르기", color: blue]
+basis [shape: diamond, label: "근거 지표가 1개 이상인가?"]
+off [label: "보내기 버튼 꺼짐 → 다시 고르기 · 사람이 멈추면 끝", color: gray]
+rec [shape: oval, label: "요청 1건 기록 · 기준값 변경 0개 (끝)", icon: file-text, color: green]
+note [shape: document, label: "기준값은 의사 지시로 병원 안에서 바뀝니다", color: gray]
+
+start > pick > basis
+basis > off: 아니오
+basis > rec: 예
+rec -- note

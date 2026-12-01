@@ -1,0 +1,26 @@
+// 흐름 6. 시연 재생 (docs/flows.md 6절)
+title 시연 재생 — 9개 사건, 자동 반복 없음
+direction down
+
+start [shape: oval, label: "시연 화면", icon: play, color: blue]
+step [label: "다음 사건 1개 · 가상 시계 이동 · 해당 화면으로 자동 전환", color: blue]
+more [shape: diamond, label: "남은 사건이 있나? (9개 중)"]
+playing [shape: diamond, label: "재생 중인가?", color: blue]
+paused [label: "멈춘 상태 · 사용자 버튼을 기다림", icon: pause, color: gray]
+reset [label: "처음부터 → 메모리 상태 비우고 사건 1부터", icon: rotate-ccw, color: gray]
+closed [shape: oval, label: "시연 닫기 (끝)", color: gray]
+head [label: "결과 화면 1 · 수간호사 지표", icon: bar-chart, color: green]
+result [shape: oval, label: "결과 화면 2 · 운영팀 집계 · 자동 반복 0번 (끝)", color: green]
+
+start > step: 시연 재생
+step > more
+more > playing: 예
+playing > step: 예 · 2초 이상 머문 뒤
+playing > paused: 아니오
+step --> paused: 멈춤을 누르면
+paused > step: 한 사건씩 · 계속 재생
+paused > reset: 처음부터
+paused > closed: 닫기
+reset > step
+more > head: 아니오
+head > result

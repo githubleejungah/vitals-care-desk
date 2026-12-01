@@ -1,0 +1,16 @@
+// 흐름 4. 운영팀 관제 (docs/flows.md 4절) — 개인정보 경계
+title 운영팀 관제 — 회사 쪽은 집계 숫자만
+direction right
+
+hospital [label: "병원 안 구역", icon: home, color: green] {
+  raw [shape: cylinder, label: "병상 · 환자 표시 · 알람 · 확인 기록"]
+}
+company [label: "지원 회사 구역", icon: briefcase, color: purple] {
+  agg [label: "집계 모듈 · 병원 3곳 · 병동 6개 숫자만", icon: bar-chart-2]
+  view [shape: oval, label: "표(지표 5개 + 기기 반복 병상) · 알람 피로 순위 · 권한 표 (끝)"]
+  ask [shape: document, label: "원인을 더 보려면 병원에 확인 요청(안내 글만)"]
+}
+
+raw > agg: 환자 표시 · 병상 번호 제거
+agg > view
+view -- ask

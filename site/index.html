@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>병동 알람 대응 데스크 — 개인 PoC</title>
+  <meta name="description" content="웨어러블 환자 모니터링을 쓰는 병동의 알람 대응 · 알람 피로 · 사용률을 한 묶음으로 보여 주는 개인 PoC. 가상 데이터.">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="poc-banner" role="note">개인 PoC · 가상 데이터 · 의료기기 아님 · 진단 · 치료 판단에 쓰지 않음</div>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <div class="brand-name">병동 알람 대응 데스크</div>
+        <div class="brand-sub">가상 은하병원 7병동 · 밤 근무</div>
+      </div>
+    </div>
+    <nav class="roles" aria-label="역할 전환">
+      <a href="#demo" data-screen="demo">시연</a>
+      <a href="#nurse" data-screen="nurse">간호사 휴대</a>
+      <a href="#station" data-screen="station">간호사실</a>
+      <a href="#head" data-screen="head">수간호사</a>
+      <a href="#ops" data-screen="ops" class="zone-company">운영팀</a>
+      <a href="#calc" data-screen="calc" class="zone-company">사업 계산</a>
+    </nav>
+    <div class="clock" id="clock">
+      <label for="clock-range">가상 시각</label>
+      <input type="range" id="clock-range" min="0" max="30" step="1">
+      <output id="clock-out">21:30</output>
+    </div>
+  </header>
+  <div class="zone-strip" id="zone-strip"></div>
+  <main id="screen" tabindex="-1"></main>
+  <div class="demo-bar" id="demo-bar" hidden></div>
+  <footer class="foot">
+    시간 값(넘김 2 · 3 · 3분, 감시 공백 10분, 묶어 보기 5분)은 시연 예시이며 실제 값은 병원 정책에 따라 설정합니다.
+    알람의 의학적 기준은 화면에 쓰지 않고 "기준 벗어남(가상)"으로만 표시합니다.
+  </footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

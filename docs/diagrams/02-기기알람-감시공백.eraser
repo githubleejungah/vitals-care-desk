@@ -1,0 +1,25 @@
+// 흐름 2. 기기 알람 · 감시 공백 (docs/flows.md 2절, 요구 1.1판)
+// 감시 공백 10분, 반복 7일 · 3번은 시연 예시값이다.
+title 기기 알람 · 감시 공백 — 무게를 나누되 공백은 놓치지 않기
+direction down
+
+dev [shape: oval, label: "기기 알람", icon: cpu, color: purple]
+req [label: "다른 색 표시 · 담당에게 점검 요청 1번 · 간호사실 목록 1건 · 넘김 0번", color: purple]
+kind [shape: diamond, label: "감시가 끊겼나?"]
+fix [shape: oval, label: "배터리 부족 · 감시는 이어짐 → 간호사 조치 또는 목록에 남음 (끝)", color: purple]
+gap [label: "패치 떨어짐 · 신호 끊김 → 감시 공백 재기 · 1분 단위 표시", icon: wifi-off, color: yellow]
+back [shape: diamond, label: "10분이 되기 전에 다시 붙이거나 신호가 돌아왔나?", color: yellow]
+end1 [shape: oval, label: "공백 끝 (끝)", color: green]
+up [label: "환자 알람 넘김 1단계로 올림 → 이후 흐름 1의 끝을 따름", icon: arrow-up-circle, color: red]
+rep [shape: diamond, label: "7일 안 같은 병상 기기 알람 3번 이상인가?", color: gray]
+ops [shape: oval, label: "운영팀 '기기 알람 반복 병상 수' +1 · 병상당 1번 (끝)", color: purple]
+
+dev > req > kind
+kind > fix: 아니오 · 배터리 부족
+kind > gap: 예 · 패치 떨어짐 · 신호 끊김
+fix --> gap: 배터리가 다 되면 신호 끊김 알람이 새로 생김
+gap > back
+back > end1: 예
+back > up: 아니오
+dev --> rep
+rep > ops: 예

@@ -1,0 +1,32 @@
+// 흐름 8. 시연 30분을 시각 순서로 (Eraser 시퀀스 도식 · Sequence Diagram)
+// 근거: site/data/scenario.json 사건 1~9, docs/requirements.md Q10. 시간 값은 시연 예시다.
+// 메시지 글에 쌍점(:)을 쓰지 않으려고 시각을 '21시 03분'으로 적는다.
+title 시연 30분 — 누가 언제 불리고 어디서 멈추나 (가상 7병동)
+autoNumber on
+
+sys [label: 시스템, icon: monitor, color: blue]
+nurse [label: 담당 간호사, icon: user, color: orange]
+backup [label: 대체 담당, icon: user, color: red]
+station [label: 간호사실 큰 화면, icon: monitor, color: red]
+charge [label: 책임 간호사, icon: user-check, color: red]
+head [label: 수간호사, icon: clipboard, color: green]
+ops [label: 운영팀 · 지원 회사, icon: bar-chart-2, color: purple]
+order sys, nurse, backup, station, charge, head, ops
+
+sys > nurse: 21시 03분 · 병상 7-12 산소포화도 기준 벗어남(가상) · 등급 높음 · 1단계
+sys > backup: 21시 05분 · 2분 확인 없음 · 2단계
+sys > station: 21시 05분 · 2단계 · 병상 지도에 표시
+sys > station: 21시 06분 · 07분 · 같은 알람 2번 더 → 1건 ×3으로 묶음 · 넘김 새로 시작 0번
+sys > charge: 21시 08분 · 3분 더 확인 없음 · 3단계
+sys > head: 21시 11분 · 미확인 사건 1건 기록 · 추가 호출 0번
+sys > ops: 21시 11분 · 미확인 사건 수 +1 · 숫자만
+sys > nurse: 21시 12분 · 병상 7-05 신호 끊김 · 점검 요청 1번 · 넘김 0번
+sys > station: 감시 공백을 1분 단위로 표시
+opt [label: 감시 공백 10분이 되면, color: yellow] {
+  sys > nurse: 21시 22분 · 넘김 1단계로 올림
+}
+nurse > sys: 21시 23분 · 확인 · 패치 다시 붙임 · 조치함
+sys > nurse: 21시 25분 · 병상 7-03 심박 기준 벗어남(가상) · 등급 보통 · 1단계
+nurse > sys: 21시 26분 · 1분 만에 확인 · 조치 불필요
+sys > head: 결과 화면 1 · 수간호사 지표 5개 · 미확인 사건 목록
+sys > ops: 결과 화면 2 · 병원 3곳 · 병동 6개 집계 · 환자 정보 없음 · 끝

@@ -1,0 +1,51 @@
+// 흐름 1. 환자 알람 묶음의 상태 기계 (docs/flows.md 1절, 요구 1.1판)
+// 시간 값(2 · 3 · 3분, 묶어 보기 5분)은 시연 예시이며 실제 값은 병원 정책에 따라 설정한다.
+title 환자 알람 넘김 — 끝이 있는 3단계
+direction down
+
+alarm [shape: oval, label: "알람 발생", icon: bell, color: red]
+grouped [shape: diamond, label: "같은 병상 · 같은 종류 · 5분 안 · 아직 끝나지 않은 묶음이 있나?"]
+merge [label: "기존 묶음 횟수 +1 · 넘김 새로 시작 0번", color: gray]
+higher [shape: diamond, label: "새 알람 등급이 묶음보다 높은가?", color: gray]
+same [shape: oval, label: "그대로 (끝)", color: gray]
+raise [shape: oval, label: "묶음 등급 올림 · 긴급이 되면 남은 단계를 앞당김 (끝)", icon: arrow-up, color: red]
+urgent [shape: diamond, label: "새 묶음 · 등급이 긴급인가?", color: orange]
+
+ladder [label: "넘김 단계 · 시간은 시연 예시", color: orange] {
+  s1 [label: "1단계 · 담당 간호사", icon: user, color: orange]
+  s12 [label: "1+2단계 동시 · 담당 + 대체 담당 + 간호사실", icon: users, color: red]
+  s2 [label: "2단계 · 대체 담당 + 간호사실", icon: users, color: red]
+  s3 [label: "3단계 · 책임 간호사", icon: user-check, color: "#9b1c31"]
+}
+
+missed [shape: oval, label: "미확인 사건 기록 · 추가 호출 0번 (끝)", icon: x-octagon, color: black]
+reflect [shape: document, label: "교대 인계 목록 · 수간호사 대시보드 · 운영팀 집계(숫자만)", color: gray]
+acked [shape: oval, label: "확인됨", icon: check, color: green]
+decide [shape: diamond, label: "간호사가 판정을 고르나?", color: green]
+done1 [shape: oval, label: "조치함 (끝)", color: green]
+done2 [shape: oval, label: "조치 불필요 (끝)", color: green]
+wait [shape: oval, label: "판정 대기 → 교대 인계 목록 (끝)", color: orange]
+
+alarm > grouped
+grouped > merge: 예
+merge > higher
+higher > same: 아니오
+higher > raise: 예
+raise --> s12: 긴급이면
+grouped > urgent: 아니오 · 묶음 없음 · 5분 지남 · 이미 확인 · 미확인 사건
+urgent > s1: 아니오
+urgent > s12: 예
+s1 > s2: 2분 안 확인 없음
+s2 > s3: 3분 안 확인 없음
+s12 > s3: 2분 안 확인 없음
+s3 > missed: 3분 안 확인 없음
+missed > reflect
+s1 > acked: 확인
+s12 > acked: 확인
+s2 > acked: 확인
+s3 > acked: 확인
+acked > decide
+decide > done1: 조치함
+decide > done2: 조치 불필요
+decide > wait: 고르지 않고 닫음
+acked --> alarm: 같은 알람이 다시 오면 새 묶음

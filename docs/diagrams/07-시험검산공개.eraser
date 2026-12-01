@@ -1,0 +1,32 @@
+// 흐름 7. 시험 · 검산 · 공개 (docs/flows.md 7절)
+title 시험 · 검산 · 공개 — 실패하면 사람이 확인
+direction down
+
+test [shape: oval, label: "npm test", icon: terminal, color: blue]
+suite [label: "손 계산 · 어려운 상황 시나리오 · 경계 시험", color: blue]
+ok1 [shape: diamond, label: "시험이 모두 통과했나?"]
+verify [label: "Python 독립 검산 · 지표 5개 대조", icon: check-square, color: teal]
+same [shape: diamond, label: "차이 0건인가?"]
+check [label: "실명 · 금지어 · 의학 기준 숫자 검사", color: gray]
+ok2 [shape: diamond, label: "걸린 것이 0건인가?"]
+pii [label: "개인정보 검사", icon: shield, color: gray]
+ok3 [shape: diamond, label: "위반이 0건인가?"]
+approve [shape: diamond, label: "사용자가 공개를 승인했나?", color: orange]
+publish [shape: oval, label: "GitHub Pages 공개 (끝)", icon: globe, color: green]
+hold [shape: oval, label: "공개하지 않음 (끝)", color: gray]
+fail [shape: oval, label: "종료 코드 1 · 공개 안 함 · 사람이 원인 확인 · 자동 고치기 0번 (끝)", color: red]
+
+test > suite > ok1
+ok1 > verify: 예
+ok1 > fail: 아니오
+verify > same
+same > check: 예
+same > fail: 아니오
+check > ok2
+ok2 > pii: 예
+ok2 > fail: 아니오
+pii > ok3
+ok3 > approve: 예
+ok3 > fail: 아니오
+approve > publish: 예
+approve > hold: 아니오
