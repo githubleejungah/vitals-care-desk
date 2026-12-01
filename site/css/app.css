@@ -256,3 +256,11 @@ main { padding: 22px 24px 120px; max-width: 1360px; margin: 0 auto; }
   .alist-item .stage-txt { display: none; }
   .screens { grid-template-columns: 1fr; }
 }
+
+/* 사업 계산 가설 표시 (AC-61 · 62) */
+.hypo { display: grid; gap: 10px; margin-bottom: 16px; border-style: dashed; }
+.hypo-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+.hypo .chain { margin: 0; }
+.hypo-check h3 { font-size: 14px; margin: 4px 0 6px; }
+.hypo-check ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 13px; line-height: 1.5; }
+.hypo-note { margin: 8px 0 0; font-size: 12px; color: var(--muted, #667085); }

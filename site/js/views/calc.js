@@ -1,4 +1,5 @@
-// 사업 계산 패널 (AC-41~44). 수가는 사용자 입력(가정). 숫자는 calc/business.js에서만.
+// 사업 계산 패널 (AC-41~44 · 61 · 62). 수가는 사용자 입력(가정). 숫자는 calc/business.js에서만.
+// 알람 → 사용률 → 수입 연결은 가설(AS-9)이라 '가설' 표시와 검증 방법을 함께 보인다.
 import { compareUtil, monthlyRevenue } from '../calc/business.js';
 import { esc, fmt1, won, badge } from './common.js';
 
@@ -17,8 +18,20 @@ export function render(root, ctx) {
   root.innerHTML = `
   <section class="calc">
     <div class="sec-head"><h2>사업 계산 — 사용률이 오르면 병원 수입은?</h2>${badge('환자 정보 없음', 'ok')}</div>
-    <div class="chain">
-      <span>알람 피로 ↓</span><i>→</i><span>간호사가 기기를 계속 씀</span><i>→</i><span>처방 병상(사용률) ↑</span><i>→</i><span>병원 수가 수입 ↑</span><i>→</i><span>재주문 · 확대 설치</span>
+    <div class="card hypo">
+      <div class="hypo-head">${badge('가설', 'assume')}<b>공개 자료로 확인하지 못한 연결입니다.</b></div>
+      <div class="chain">
+        <span>알람 피로 ↓</span><i>→</i><span>간호사가 기기를 계속 씀</span><i>→</i><span>처방 병상(사용률) ↑</span><i>→</i><span>병원 수가 수입 ↑</span><i>→</i><span>재주문 · 확대 설치</span>
+      </div>
+      <div class="hypo-check">
+        <h3>검증 방법 (설치 병원에서)</h3>
+        <ol>
+          <li>병동마다 주 단위로 '조치 불필요' 비율 · 병상당 하루 알람 수와 사용률을 함께 모은다.</li>
+          <li>알람 줄이기 조치(묶어 보기 · 기기 알람 분리)를 한 병동과 아직 하지 않은 병동의 사용률 변화를 비교한다. 비교 기간과 판단 기준은 병원 · 지원 회사가 정한다.</li>
+          <li>사용률이 오르지 않으면 이 가설은 버리고, 수입 계산은 사용률만으로 본다.</li>
+        </ol>
+        <p class="hypo-note">이 PoC의 데이터는 가상이라 검증 결과로 쓰지 않습니다.</p>
+      </div>
     </div>
     <div class="cols">
       <form class="card calc-form" id="calc-form">
@@ -45,7 +58,7 @@ export function render(root, ctx) {
           <div class="cmp-row"><span>+${rules.business.compareUtilPlusPp}%p → ${fmt1(c.plusUtil)}%${c.capped ? ' (최대 100%)' : ''}</span><span class="bar plus"><i style="width:100%"></i></span><b>${won(c.plus)}</b></div>
           <div class="diff">차이 <b>+${won(c.diff)}</b> / 월 · 연 환산 +${won(c.diff * 12)}</div>
         </div>` : ''}
-        <p class="hint">병상 1개 사용이 늘 때 월 +${won(monthlyRevenue(1, 100, feeNum, rules))}(가정 수가 기준). 병원이 이 차이를 보면 남은 병상에도 쓰고, 다른 병동에 설치를 늘릴 근거가 됩니다.</p>`}
+        <p class="hint">병상 1개 사용이 늘 때 월 +${won(monthlyRevenue(1, 100, feeNum, rules))}(가정 수가 기준). 이 차이는 병원이 남은 병상에도 쓰고 다른 병동에 설치를 늘릴지 판단하는 근거가 될 수 있습니다.</p>`}
       </div>
     </div>
   </section>`;

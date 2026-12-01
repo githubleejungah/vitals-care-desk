@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: 검사(시험 35개 · Python 독립 검산 · 이름 검사)
+      - name: 검사(시험 36개 · Python 독립 검산 · 이름 검사)
         run: |
           node --test tests/
           node tools/check-names.mjs

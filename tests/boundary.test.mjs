@@ -74,3 +74,14 @@ test('지표 독립 검산: Python 결과와 차이 0건 (AC-47 · 48)', () => {
   const r = spawnSync('python', ['-I', join(ROOT, 'tools/verify_metrics.py')], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stdout + r.stderr);
 });
+
+test('사업 계산: 알람 → 사용률 → 수입 연결에 가설 표시 1개, 검증 방법 1단락, 가상 데이터를 검증 결과로 쓰지 않음 (AC-61 · 62)', () => {
+  const src = read('site/js/views/calc.js');
+  assert.equal((src.match(/badge\('가설'/g) || []).length, 1);
+  const chainAt = src.indexOf('class="chain"');
+  const badgeAt = src.indexOf("badge('가설'");
+  assert.ok(badgeAt > 0 && badgeAt < chainAt, '가설 표시가 연결 줄 바로 앞 상자 안에 있다');
+  assert.equal((src.match(/<h3>검증 방법/g) || []).length, 1);
+  assert.ok(src.includes('검증 결과로 쓰지 않습니다'));
+  assert.equal(/증명|입증|확인된 효과|효과가 확인/.test(src), false);
+});
