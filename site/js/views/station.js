@@ -48,7 +48,7 @@ export function render(root, ctx) {
       ${ward.active.length ? `<ul class="alist">${ward.active.map(row).join('')}</ul>` : '<p class="empty">넘김 중인 알람이 없습니다.</p>'}
       <div class="sec-head"><h2>기기 알람 <small>${devices.length}</small></h2></div>
       ${devices.length ? `<ul class="alist">${devices.map((d) => `<li class="alist-item device-info"><span class="bed">${esc(bedById.get(d.alarm.bedId).label)}</span><span class="grow">${esc(KIND[d.alarm.kind])} · 점검 요청 1번</span><span class="mins">${d.gapKind ? `공백 ${d.gapMin}분` : hhmmOf(Math.round(Date.parse(d.alarm.t + ':00Z') / 60000))}</span></li>`).join('')}</ul>` : '<p class="empty">기기 알람이 없습니다.</p>'}
-      <div class="sec-head"><h2>오늘 미확인 사건 <small>${ward.missed.length}</small></h2></div>
+      <div class="sec-head"><h2>오늘 미확인 사건 <small>${ward.missed.length}</small></h2>${ward.missed.length > 5 ? '<small>최근 5건 · 전체는 수간호사 화면</small>' : ''}</div>
       ${ward.missed.length ? `<ul class="alist">${ward.missed.slice(-5).reverse().map((m) => `<li class="alist-item missed"><span class="bed">${esc(bedById.get(m.bedId).label)}</span><span class="grow">${esc(KIND[m.kind])}</span><span class="mins">${m.stageTimes.map(hhmmOf).join(' → ')}</span>${badge('더 부르지 않음', 'missed')}</li>`).join('')}</ul>` : '<p class="empty">없습니다.</p>'}
     </div>
   </section>`;
